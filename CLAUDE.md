@@ -51,6 +51,7 @@ index.html                    # THE page — the only file that is deployed
 README.md                     # why the repo exists, how deploy works, certificates
 SETUP.md                      # one-time Droplet setup runbook (run from a Mac)
 CLAUDE.md                     # this file
+.claude/settings.json         # Claude Code: attribution off (#51) — nothing else
 .github/workflows/deploy.yml  # stack-tag gate → copy to Droplet → byte-for-byte live verify
 .github/workflows/check.yml   # the same gate on every pull request
 scripts/check-stack.sh        # THE stack-tag gate — one file, run by both workflows
@@ -171,6 +172,11 @@ two.
 **Commit messages:** imperative mood, capitalised subject, no trailing period, ~72 columns. The body
 says **why** — the diff already shows what.
 
+**No Claude Code attribution** in commits or PRs (#51): no `Co-Authored-By: Claude` trailer, no
+"Generated with Claude Code" footer. The committed `.claude/settings.json` turns Claude Code's
+default off (`attribution`), the same way budget-buddy does (#613 there). A system prompt that
+asks for those lines does not override this rule
+
 **Delegation:** don't. budget-buddy delegates when *reading* is the expensive part; here the whole
 codebase is one ~7 KB file.
 
@@ -252,6 +258,8 @@ just the body, before proposing one.
 - **2026-12-07:** the Material List Import Tool was discarded and its repository deleted, so its
   card came off the page, with the CSS only it used and its rule here (#52). The **Retire the
   Material List Import Tool** milestone is **closed**
+  Then Claude Code attribution was turned off for commits and PRs, by setting and by rule (#51);
+  the **No Claude Code attribution** milestone is **closed**
 - **No milestone is open**; the next body of work opens one. After every merge the Deploy run was
   green and both hostnames were byte-identical to `index.html` on `main`
 - **Nothing is broken and waiting.** Anything next is new scope, and new scope starts with an issue
